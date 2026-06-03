@@ -53,7 +53,6 @@ export default function HomePage() {
             <div className="absolute top-4 right-4 md:top-6 md:right-8 animate-in fade-in slide-in-from-top-3 duration-700">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#E9B96E]/15 text-[#bd8d43] text-[10px] md:text-[11px] font-black uppercase tracking-widest rounded-full border border-[#E9B96E]/30 shadow-sm">
                 <Crown className="w-3 h-3 fill-current" />
-                Premium Seeker
               </span>
             </div>
           )}
@@ -93,7 +92,7 @@ export default function HomePage() {
                   : "bg-[#E9B96E] hover:bg-[#d4a55d]"
               )}
             >
-              {isPremium ? "Enter Divine Chat" : "Start conversation"}
+              {isPremium ? "Start Conversation" : "Start conversation"}
             </button>
           </div>
 
