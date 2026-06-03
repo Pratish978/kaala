@@ -11,11 +11,10 @@ interface FeatureCardProps {
   title: string
   description: string
   href: string
-  buttonText?: string
   isPremium: boolean // Premium state toggle control forward pipeline
 }
 
-function FeatureCard({ icon, title, description, href, buttonText = "Start", isPremium }: FeatureCardProps) {
+function FeatureCard({ icon, title, description, href, isPremium }: FeatureCardProps) {
   const router = useRouter()
 
   return (
@@ -60,7 +59,7 @@ function FeatureCard({ icon, title, description, href, buttonText = "Start", isP
         {description}
       </p>
 
-      {/* Button — first file's Link/href logic fully preserved */}
+      {/* Button — Dynamic clean title injection as requested */}
       <button
         onClick={() => router.push(href)}
         className={cn(
@@ -70,7 +69,7 @@ function FeatureCard({ icon, title, description, href, buttonText = "Start", isP
             : "bg-[#E9B666] hover:bg-[#dfa755]"
         )}
       >
-        {isPremium ? `Launch ${title}` : buttonText}
+        {title}
       </button>
 
     </div>
@@ -80,14 +79,14 @@ function FeatureCard({ icon, title, description, href, buttonText = "Start", isP
 export function FeatureCards() {
   const { isLoggedIn, user } = useAuth()
 
-  // STRICT SYSTEM TESTING RULE: Continuous absolute testing synchronization matrix check
-  const isPremium = isLoggedIn && user && (
+  // STRICT SYSTEM TESTING RULE: Dual bang conversion strictly ensures a clean boolean primitive matrix output
+  const isPremium = !!(isLoggedIn && user && (
     user.email === "bhonglepratish@gmail.com" ||
     user?.premium === true || 
     user?.plan === "founding" || 
     user?.plan === "plus" ||
     user?.plan === "annual"
-  );
+  ));
 
   // ── First file's data (routes, titles, descriptions) — untouched ──
   const features = [
@@ -125,7 +124,7 @@ export function FeatureCards() {
           <FeatureCard 
             key={feature.title} 
             {...feature} 
-            isPremium={isPremium} // Passing safe parsed token to children loop
+            isPremium={isPremium} // Now guaranteed to be a solid boolean type primitive
           />
         ))}
       </div>
